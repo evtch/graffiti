@@ -53,6 +53,9 @@ mod graffiti_wall {
         wall_counter: u128,
         active_messages: Vec<u128>,
         message_expiry_duration: Timestamp,
+        // New fields for graffiti sessions
+        session_counter: u32,
+        active_sessions: Mapping<u32, AccountId>,
     }
 
     #[ink(event)]
@@ -85,6 +88,38 @@ mod graffiti_wall {
         timestamp: Timestamp,
     }
 
+    /// Event for text graffiti placement
+    #[ink(event)]
+    pub struct TextGraffiti {
+        #[ink(topic)]
+        message_id: u128,
+        #[ink(topic)]
+        artist: AccountId,
+        text_content: String,
+        font_style: String, // bubble, wildstyle, stencil, marker, spray, block
+        color: u32,         // RGB hex value
+        size: u16,          // Font size
+        position_x: u16,    // X coordinate
+        position_y: u16,    // Y coordinate
+        rotation: i16,      // Rotation in degrees
+        timestamp: Timestamp,
+        expires_at: Timestamp,
+    }
+
+    /// Event for completed graffiti artwork
+    #[ink(event)]
+    pub struct GraffitiCompleted {
+        #[ink(topic)]
+        session_id: u32,
+        #[ink(topic)]
+        artist: AccountId,
+        ipfs_hash: String,      // Full image stored on IPFS
+        thumbnail_hash: String, // Small preview image
+        stroke_count: u32,      // Total strokes in artwork
+        created_at: Timestamp,  // Creation timestamp
+        expires_at: Timestamp,  // 72-hour expiry
+    }
+
     #[derive(Debug, PartialEq, Eq, scale::Encode, scale::Decode)]
     #[cfg_attr(feature = "std", derive(scale_info::TypeInfo))]
     pub enum Error {
@@ -108,6 +143,8 @@ mod graffiti_wall {
                 wall_counter: 0,
                 active_messages: Vec::new(),
                 message_expiry_duration: 259_200_000, // 72 hours in milliseconds
+                session_counter: 0,
+                active_sessions: Mapping::default(),
             }
         }
 
@@ -256,6 +293,135 @@ mod graffiti_wall {
         #[ink(message)]
         pub fn get_expiry_duration(&self) -> Timestamp {
             self.message_expiry_duration
+        }
+
+        /// Start a new graffiti session
+        #[ink(message)]
+        pub fn start_graffiti_session(&mut self) -> u32 {
+            let caller = self.env().caller();
+            let session_id = self.session_counter;
+            self.session_counter = self.session_counter.saturating_add(1);
+
+            self.active_sessions.insert(session_id, &caller);
+            session_id
+        }
+
+        /// Place text graffiti on the wall
+        #[ink(message)]
+        pub fn place_text_graffiti(
+            &mut self,
+            text_content: String,
+            font_style: String,
+            color: u32,
+            size: u16,
+            position_x: u16,
+            position_y: u16,
+            rotation: i16,
+        ) -> Result<u128> {
+            let caller = self.env().caller();
+            let timestamp = self.env().block_timestamp();
+
+            // Validate input
+            if text_content.len() > 100 {
+                return Err(Error::ContentTooLarge);
+            }
+
+            if size == 0 || size > 200 {
+                return Err(Error::InvalidSize);
+            }
+
+            if position_x > 2000 || position_y > 2000 {
+                return Err(Error::InvalidPosition);
+            }
+
+            let message_id = self.message_counter;
+            self.message_counter = self.message_counter.saturating_add(1);
+
+            let expires_at = timestamp.saturating_add(self.message_expiry_duration);
+
+            // Create legacy message for compatibility
+            let legacy_message = GraffitiMessage {
+                author: caller,
+                tool: ToolType::RegularMarker,
+                size: size as u8,
+                color: Color {
+                    r: ((color >> 16) & 0xFF) as u8,
+                    g: ((color >> 8) & 0xFF) as u8,
+                    b: (color & 0xFF) as u8,
+                },
+                content: text_content.as_bytes().to_vec(),
+                x: position_x as u32,
+                y: position_y as u32,
+                timestamp,
+                expiry_time: expires_at,
+            };
+
+            self.messages.insert(message_id, &legacy_message);
+            self.active_messages.push(message_id);
+
+            // Emit new text graffiti event
+            self.env().emit_event(TextGraffiti {
+                message_id,
+                artist: caller,
+                text_content,
+                font_style,
+                color,
+                size,
+                position_x,
+                position_y,
+                rotation,
+                timestamp,
+                expires_at,
+            });
+
+            self.cleanup_expired_messages();
+
+            Ok(message_id)
+        }
+
+        /// Complete graffiti session and store final artwork
+        #[ink(message)]
+        pub fn complete_graffiti(
+            &mut self,
+            session_id: u32,
+            ipfs_hash: String,
+            thumbnail_hash: String,
+            stroke_count: u32,
+        ) -> Result<()> {
+            let caller = self.env().caller();
+            let timestamp = self.env().block_timestamp();
+
+            // Verify session belongs to caller
+            if let Some(session_owner) = self.active_sessions.get(session_id) {
+                if session_owner != caller {
+                    return Err(Error::MessageNotFound);
+                }
+            } else {
+                return Err(Error::MessageNotFound);
+            }
+
+            let expires_at = timestamp.saturating_add(self.message_expiry_duration);
+
+            self.env().emit_event(GraffitiCompleted {
+                session_id,
+                artist: caller,
+                ipfs_hash,
+                thumbnail_hash,
+                stroke_count,
+                created_at: timestamp,
+                expires_at,
+            });
+
+            // Remove session as it's now completed
+            self.active_sessions.remove(session_id);
+
+            Ok(())
+        }
+
+        /// Get current session counter
+        #[ink(message)]
+        pub fn get_session_counter(&self) -> u32 {
+            self.session_counter
         }
     }
 

@@ -1,0 +1,131 @@
+# Arkiv Configuration for Graffiti Wall Indexing
+# Using Arkiv's entity-based approach with annotations and time-scoped storage
+
+version: "1.0"
+name: "graffiti-wall"
+description: "Real-time indexing of graffiti brush strokes and completed artworks"
+
+# Event source configuration
+sources:
+  - type: "substrate"
+    endpoint: "wss://westend-rpc.polkadot.io"
+    contract_address: "CONTRACT_ADDRESS_HERE"  # Will be set after deployment
+    start_block: "latest-1000"
+
+# Entity definitions with Arkiv's annotation-based approach
+entities:
+
+  # Text graffiti entities for wall display
+  text_graffiti:
+    from_event: "TextGraffiti"
+    expiration: 259200  # 72 hours (matches contract expiry)
+    annotations:
+      message_id: "number"   # Unique message identifier
+      artist: "string"       # Artist account address
+      font_style: "string"   # bubble, wildstyle, stencil, marker, spray, block
+      color: "number"        # RGB hex value
+      size: "number"         # Font size
+      position_x: "number"   # X coordinate
+      position_y: "number"   # Y coordinate
+      rotation: "number"     # Rotation in degrees
+      timestamp: "number"    # Block timestamp
+      expires_at: "number"   # Expiration timestamp
+    content: "text_content"  # The actual text message
+
+  # Completed graffiti session entities
+  graffiti_session:
+    from_event: "GraffitiCompleted"
+    expiration: 259200  # 72 hours
+    annotations:
+      session_id: "number"
+      artist: "string"
+      stroke_count: "number"
+      created_at: "number"
+      expires_at: "number"
+      ipfs_hash: "string"
+      thumbnail_hash: "string"
+    content: "session_metadata"
+
+  # Legacy message entities (existing functionality)
+  legacy_message:
+    from_event: "MessageCreated"
+    expiration: 259200  # 72 hours
+    annotations:
+      message_id: "number"
+      author: "string"
+      tool_type: "string"
+      size: "number"
+      color_r: "number"
+      color_g: "number"
+      color_b: "number"
+      position_x: "number"
+      position_y: "number"
+      timestamp: "number"
+      expiry_time: "number"
+    content: "message_content"
+
+# Query examples for frontend integration
+queries:
+
+  # Get all active text graffiti on the wall
+  active_wall_text:
+    description: "Retrieve all active text graffiti for wall display"
+    filter: "expires_at > {current_timestamp}"
+    sort_by: "timestamp"
+
+  # Get recent text graffiti (latest additions)
+  recent_graffiti:
+    description: "Get recently added text graffiti"
+    filter: "expires_at > {current_timestamp}"
+    sort_by: "timestamp desc"
+    limit: 50
+
+  # Get graffiti by specific artist
+  artist_graffiti:
+    description: "Get all text graffiti by a specific artist"
+    filter: "artist = {artist_address} && expires_at > {current_timestamp}"
+    sort_by: "timestamp desc"
+
+  # Get graffiti by font style
+  font_style_graffiti:
+    description: "Find graffiti using a specific font style"
+    filter: "font_style = {font_style} && expires_at > {current_timestamp}"
+    sort_by: "timestamp desc"
+
+# Sample queries using Arkiv's SQL-like syntax
+sample_usage: |
+  # Frontend JavaScript examples:
+
+  // Get all active text graffiti for wall display
+  const activeGraffiti = await arkiv.queryEntities(
+    "expires_at > " + Date.now(),
+    { sort: "timestamp", limit: 1000 }
+  );
+
+  // Get recent graffiti additions
+  const recentGraffiti = await arkiv.queryEntities(
+    "expires_at > " + Date.now(),
+    { sort: "timestamp desc", limit: 20 }
+  );
+
+  // Get specific artist's text graffiti
+  const artistGraffiti = await arkiv.queryEntities(
+    "artist = '5GrwvaEF...' && expires_at > " + Date.now(),
+    { sort: "timestamp desc" }
+  );
+
+  // Get graffiti by font style
+  const bubbleGraffiti = await arkiv.queryEntities(
+    "font_style = 'bubble' && expires_at > " + Date.now(),
+    { sort: "timestamp desc" }
+  );
+
+# Integration notes
+integration_notes: |
+  1. Entity Storage: Each TextGraffiti event creates an Arkiv entity with annotations
+  2. Time-scoped: All entities auto-expire after 72 hours (matching contract)
+  3. Real-time: Query active graffiti for live wall updates
+  4. Efficient: Use annotations for filtering by font, artist, position
+  5. Scalable: Arkiv handles indexing and querying automatically
+  6. Text-focused: Simplified storage compared to complex brush stroke data
+  7. Frontend-ready: Direct mapping to display properties (font, color, position)
