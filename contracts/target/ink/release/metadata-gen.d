@@ -1,0 +1,1 @@
+/Users/tchebotarev/graffiti/contracts/target/ink/release/metadata-gen: /Users/tchebotarev/graffiti/contracts/lib.rs /private/var/folders/mc/d8nb4h216x15sp20g0jgt3080000gn/T/cargo-contract_16Hiu6/.ink/metadata_gen/main.rs

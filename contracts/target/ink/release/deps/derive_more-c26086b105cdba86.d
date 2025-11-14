@@ -1,0 +1,10 @@
+/Users/tchebotarev/graffiti/contracts/target/ink/release/deps/derive_more-c26086b105cdba86.d: /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/lib.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/syn_compat.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/utils.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/display.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/from.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/parsing.rs
+
+/Users/tchebotarev/graffiti/contracts/target/ink/release/deps/libderive_more-c26086b105cdba86.dylib: /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/lib.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/syn_compat.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/utils.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/display.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/from.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/parsing.rs
+
+/Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/lib.rs:
+/Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/syn_compat.rs:
+/Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/utils.rs:
+/Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/display.rs:
+/Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/from.rs:
+/Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/derive_more-0.99.20/src/parsing.rs:

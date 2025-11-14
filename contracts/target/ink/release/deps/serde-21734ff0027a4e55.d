@@ -1,0 +1,14 @@
+/Users/tchebotarev/graffiti/contracts/target/ink/release/deps/serde-21734ff0027a4e55.d: /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /Users/tchebotarev/graffiti/contracts/target/ink/release/build/serde-2611cb5a65fe5f63/out/private.rs
+
+/Users/tchebotarev/graffiti/contracts/target/ink/release/deps/libserde-21734ff0027a4e55.rlib: /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /Users/tchebotarev/graffiti/contracts/target/ink/release/build/serde-2611cb5a65fe5f63/out/private.rs
+
+/Users/tchebotarev/graffiti/contracts/target/ink/release/deps/libserde-21734ff0027a4e55.rmeta: /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /Users/tchebotarev/graffiti/contracts/target/ink/release/build/serde-2611cb5a65fe5f63/out/private.rs
+
+/Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs:
+/Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs:
+/Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs:
+/Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs:
+/Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs:
+/Users/tchebotarev/graffiti/contracts/target/ink/release/build/serde-2611cb5a65fe5f63/out/private.rs:
+
+# env-dep:OUT_DIR=/Users/tchebotarev/graffiti/contracts/target/ink/release/build/serde-2611cb5a65fe5f63/out

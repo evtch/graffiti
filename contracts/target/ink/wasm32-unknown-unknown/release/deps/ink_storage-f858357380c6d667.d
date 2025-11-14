@@ -1,0 +1,10 @@
+/Users/tchebotarev/graffiti/contracts/target/ink/wasm32-unknown-unknown/release/deps/ink_storage-f858357380c6d667.d: /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ink_storage-5.1.1/src/lib.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ink_storage-5.1.1/src/lazy/mod.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ink_storage-5.1.1/src/lazy/mapping.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ink_storage-5.1.1/src/lazy/vec.rs
+
+/Users/tchebotarev/graffiti/contracts/target/ink/wasm32-unknown-unknown/release/deps/libink_storage-f858357380c6d667.rlib: /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ink_storage-5.1.1/src/lib.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ink_storage-5.1.1/src/lazy/mod.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ink_storage-5.1.1/src/lazy/mapping.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ink_storage-5.1.1/src/lazy/vec.rs
+
+/Users/tchebotarev/graffiti/contracts/target/ink/wasm32-unknown-unknown/release/deps/libink_storage-f858357380c6d667.rmeta: /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ink_storage-5.1.1/src/lib.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ink_storage-5.1.1/src/lazy/mod.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ink_storage-5.1.1/src/lazy/mapping.rs /Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ink_storage-5.1.1/src/lazy/vec.rs
+
+/Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ink_storage-5.1.1/src/lib.rs:
+/Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ink_storage-5.1.1/src/lazy/mod.rs:
+/Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ink_storage-5.1.1/src/lazy/mapping.rs:
+/Users/tchebotarev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ink_storage-5.1.1/src/lazy/vec.rs:

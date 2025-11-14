@@ -1,0 +1,94 @@
+name: graffiti-indexer
+version: 1
+description: Indexes graffiti messages from Polkadot/Kusama
+
+networks:
+  - name: westend
+    chainId: westend
+    rpc: wss://westend-rpc.polkadot.io
+    startBlock: 1000000
+
+contracts:
+  - name: GraffitiWall
+    network: westend
+    address: "${GRAFFITI_CONTRACT_ADDRESS}"
+    abi: ./abi/graffiti.json
+    events:
+      - name: MessageCreated
+        handler: handleMessageCreated
+      - name: MessageExpired
+        handler: handleMessageExpired
+      - name: WallMinted
+        handler: handleWallMinted
+
+schema:
+  - name: GraffitiMessage
+    fields:
+      - name: id
+        type: ID
+        required: true
+      - name: author
+        type: String
+        required: true
+      - name: tool
+        type: String
+        required: true
+      - name: size
+        type: Int
+        required: true
+      - name: color
+        type: String
+        required: true
+      - name: content
+        type: String
+        required: true
+      - name: x
+        type: Int
+        required: true
+      - name: y
+        type: Int
+        required: true
+      - name: timestamp
+        type: BigInt
+        required: true
+      - name: expiryTime
+        type: BigInt
+        required: true
+      - name: isExpired
+        type: Boolean
+        default: false
+      - name: blockNumber
+        type: Int
+        required: true
+      - name: transactionHash
+        type: String
+        required: true
+
+  - name: Wall
+    fields:
+      - name: id
+        type: ID
+        required: true
+      - name: owner
+        type: String
+        required: true
+      - name: mintedAt
+        type: BigInt
+        required: true
+      - name: metadata
+        type: String
+      - name: tokenId
+        type: String
+
+database:
+  type: postgres
+  host: localhost
+  port: 5432
+  database: graffiti_indexer
+  username: postgres
+  password: postgres
+
+server:
+  port: 4000
+  playground: true
+  introspection: true

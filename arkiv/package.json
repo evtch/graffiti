@@ -1,0 +1,24 @@
+{
+  "name": "graffiti-arkiv",
+  "version": "1.0.0",
+  "description": "Arkiv indexer for Polkadot Graffiti Wall",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "arkiv start",
+    "dev": "arkiv start --dev",
+    "codegen": "arkiv codegen"
+  },
+  "dependencies": {
+    "@subsquid/substrate-processor": "^8.0.0",
+    "@subsquid/typeorm-store": "^1.0.0",
+    "@subsquid/graphql-server": "^4.0.0",
+    "typeorm": "^0.3.17",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "@subsquid/cli": "^2.0.0"
+  }
+}
